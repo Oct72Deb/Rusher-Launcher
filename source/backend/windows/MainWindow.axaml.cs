@@ -61,7 +61,7 @@ public partial class MainWindow : Window
 
         if (executable != Path.GetFileName(executable) ||
             executable.Contains('/') ||
-            executable.Contains('\\\\') ||
+            executable.Contains('\\') ||
             !executable.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
         {
             await LauncherDialogs.ShowErrorAsync(
