@@ -4,6 +4,15 @@
     x:Class="RusherLauncher.Backend.Windows.App"
     RequestedThemeVariant="Dark">
 
+	<Application.Resources>
+		<ResourceDictionary>
+			<ResourceDictionary.MergedDictionaries>
+				<ResourceInclude
+                    Source="avares://Rusher-Launcher/source/ui/Themes/Colors.axaml"/>
+			</ResourceDictionary.MergedDictionaries>
+		</ResourceDictionary>
+	</Application.Resources>
+
 	<Application.Styles>
 		<FluentTheme />
 	</Application.Styles>
