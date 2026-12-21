@@ -61,7 +61,8 @@ public partial class SettingsPage : UserControl
             executable != Path.GetFileName(executable) ||
             executable.Contains('/') ||
             executable.Contains('\\') ||
-            !executable.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+            (OperatingSystem.IsWindows() &&
+             !executable.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)))
         {
             ShadStatusTextBlock.Text =
                 "Please enter a valid executable filename (.exe).";

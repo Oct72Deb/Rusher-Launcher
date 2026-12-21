@@ -19,7 +19,8 @@ public partial class MainWindow : Window
         InitializeComponent();
     }
 
-    // LAUNCH VALIDATION
+
+    // LAUNCH GAME
     private async void LaunchButton_Click(
         object? sender,
         Avalonia.Interactivity.RoutedEventArgs e)
@@ -27,9 +28,8 @@ public partial class MainWindow : Window
         if (!File.Exists(LauncherPaths.SettingsFile))
         {
             await LauncherDialogs.ShowErrorAsync(
-                "Rusher Engine is not configured",
-                "No Rusher Engine executable has been configured.\n\n" +
-                "Open Settings and enter the executable filename.");
+                "Configuration missing",
+                "Please configure Rusher Engine and the game directory in Settings.");
             return;
         }
 
@@ -43,49 +43,84 @@ public partial class MainWindow : Window
         catch (Exception ex)
         {
             await LauncherDialogs.ShowErrorAsync(
-                "Unable to read settings",
-                "Rusher Launcher could not read settings.json.\n\n" + ex.Message);
+                "Settings error",
+                "Unable to read launcher settings.\n\n" + ex.Message);
             return;
         }
 
+        // GAME DIRECTORY
+        string gameDirectory = settings?.GamePath?.Trim() ?? "";
+
+        if (string.IsNullOrWhiteSpace(gameDirectory) ||
+            !Directory.Exists(gameDirectory))
+        {
+            await LauncherDialogs.ShowErrorAsync(
+                "Game directory missing",
+                "The ONRUSH game directory is missing or invalid.\n\n" +
+                "Please select it again in Settings.");
+            return;
+        }
+
+        // EBOOT.BIN
+        string ebootPath = Path.Combine(gameDirectory, "eboot.bin");
+
+        if (!File.Exists(ebootPath))
+        {
+            await LauncherDialogs.ShowErrorAsync(
+                "Game executable missing",
+                "eboot.bin could not be found in the selected game directory.\n\n" +
+                ebootPath);
+            return;
+        }
+
+        // RUSHER ENGINE
         string executable = settings?.ShadExecutable?.Trim() ?? "";
 
-        if (string.IsNullOrWhiteSpace(executable))
-        {
-            await LauncherDialogs.ShowErrorAsync(
-                "Rusher Engine is not configured",
-                "The Rusher Engine executable is missing from your settings.\n\n" +
-                "Open Settings and enter its filename.");
-            return;
-        }
-
-        if (executable != Path.GetFileName(executable) ||
+        if (string.IsNullOrWhiteSpace(executable) ||
+            executable != Path.GetFileName(executable) ||
             executable.Contains('/') ||
             executable.Contains('\\') ||
-            !executable.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+            (OperatingSystem.IsWindows() &&
+             !executable.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)))
         {
             await LauncherDialogs.ShowErrorAsync(
-                "Invalid executable path",
-                "The configured Rusher Engine filename is invalid.\n\n" +
-                "Check the executable filename in Settings.");
+                "Invalid Rusher Engine configuration",
+                "Check the Rusher Engine executable filename in Settings.");
             return;
         }
 
-        string executablePath = Path.Combine(LauncherPaths.Root, executable);
+        string executablePath =
+            Path.Combine(LauncherPaths.Root, executable);
 
         if (!File.Exists(executablePath))
         {
             await LauncherDialogs.ShowErrorAsync(
                 "Rusher Engine not found",
-                $"The configured executable could not be found:\n\n{executablePath}\n\n" +
-                "Make sure the executable is in the Rusher Launcher directory and check its filename in Settings.");
+                "The configured executable could not be found:\n\n" +
+                executablePath);
             return;
         }
 
-        await LauncherDialogs.ShowInformationAsync(
-            "Rusher Engine",
-            "Rusher Engine was found successfully.\n\n" +
-            "The actual game launch command still needs to be connected.");
+        // START PROCESS
+        try
+        {
+            var startInfo = new ProcessStartInfo
+            {
+                FileName = executablePath,
+                WorkingDirectory = LauncherPaths.Root,
+                UseShellExecute = false
+            };
+
+            startInfo.ArgumentList.Add(ebootPath);
+
+            Process.Start(startInfo);
+        }
+        catch (Exception ex)
+        {
+            await LauncherDialogs.ShowErrorAsync(
+                "Launch failed",
+                "Rusher Engine could not be started.\n\n" + ex.Message);
+        }
     }
 
     // OPEN EXTERNAL URL
