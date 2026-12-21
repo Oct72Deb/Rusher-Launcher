@@ -200,7 +200,8 @@
                         Background="{DynamicResource AccentBrush}"
                         Foreground="White"
                         FontWeight="Bold"
-                        Padding="12"/>
+                        Padding="12"
+                        Click="LaunchButton_Click"/>
 
 			</Grid>
 		</Border>
