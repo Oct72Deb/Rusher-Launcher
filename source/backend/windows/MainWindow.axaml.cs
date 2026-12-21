@@ -28,7 +28,7 @@ public partial class MainWindow : Window
         {
             await LauncherDialogs.ShowErrorAsync(
                 "Rusher Engine is not configured",
-                "No Rusher Engine executable has been configured.\\n\\n" +
+                "No Rusher Engine executable has been configured.\n\n" +
                 "Open Settings and enter the executable filename.");
             return;
         }
@@ -44,7 +44,7 @@ public partial class MainWindow : Window
         {
             await LauncherDialogs.ShowErrorAsync(
                 "Unable to read settings",
-                "Rusher Launcher could not read settings.json.\\n\\n" + ex.Message);
+                "Rusher Launcher could not read settings.json.\n\n" + ex.Message);
             return;
         }
 
@@ -54,7 +54,7 @@ public partial class MainWindow : Window
         {
             await LauncherDialogs.ShowErrorAsync(
                 "Rusher Engine is not configured",
-                "The Rusher Engine executable is missing from your settings.\\n\\n" +
+                "The Rusher Engine executable is missing from your settings.\n\n" +
                 "Open Settings and enter its filename.");
             return;
         }
@@ -66,7 +66,7 @@ public partial class MainWindow : Window
         {
             await LauncherDialogs.ShowErrorAsync(
                 "Invalid executable path",
-                "The configured Rusher Engine filename is invalid.\\n\\n" +
+                "The configured Rusher Engine filename is invalid.\n\n" +
                 "Check the executable filename in Settings.");
             return;
         }
@@ -77,14 +77,14 @@ public partial class MainWindow : Window
         {
             await LauncherDialogs.ShowErrorAsync(
                 "Rusher Engine not found",
-                $"The configured executable could not be found:\\n\\n{executablePath}\\n\\n" +
+                $"The configured executable could not be found:\n\n{executablePath}\n\n" +
                 "Make sure the executable is in the Rusher Launcher directory and check its filename in Settings.");
             return;
         }
 
         await LauncherDialogs.ShowInformationAsync(
             "Rusher Engine",
-            "Rusher Engine was found successfully.\\n\\n" +
+            "Rusher Engine was found successfully.\n\n" +
             "The actual game launch command still needs to be connected.");
     }
 
