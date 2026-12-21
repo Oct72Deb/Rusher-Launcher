@@ -1,0 +1,128 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="RusherLauncher.UI.Pages.UpdatesPage">
+
+    <Grid RowDefinitions="Auto,*"
+          Margin="24">
+
+        <!-- HEADER -->
+        <StackPanel Spacing="6">
+            <TextBlock Text="UPDATES"
+                       Foreground="{DynamicResource SecondaryTextBrush}"
+                       FontSize="12"
+                       FontWeight="Bold"/>
+
+            <TextBlock Text="Launcher Updates"
+                       Foreground="{DynamicResource TextBrush}"
+                       FontSize="30"
+                       FontWeight="Bold"/>
+
+            <TextBlock Text="Manage your Rusher Launcher version."
+                       Foreground="{DynamicResource SecondaryTextBrush}"
+                       FontSize="14"/>
+        </StackPanel>
+
+        <!-- CONTENT -->
+        <StackPanel Grid.Row="1"
+                    VerticalAlignment="Top"
+                    Margin="0,35,0,0"
+                    Spacing="18">
+
+            <!-- VERSION STATUS -->
+            <Border Background="{DynamicResource CardBrush}"
+                    CornerRadius="10"
+                    Padding="18">
+
+                <Grid ColumnDefinitions="*,Auto"
+                      RowDefinitions="Auto,Auto">
+
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="INSTALLED VERSION"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="10"
+                                   FontWeight="Bold"/>
+
+                        <TextBlock Text="Unknown"
+                                   Foreground="{DynamicResource TextBrush}"
+                                   FontSize="20"
+                                   FontWeight="Bold"/>
+                    </StackPanel>
+
+                    <Border Grid.Column="1"
+                            Background="{DynamicResource InputBrush}"
+                            CornerRadius="6"
+                            Padding="10,6"
+                            VerticalAlignment="Center">
+
+                        <TextBlock Text="Not checked"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="11"/>
+                    </Border>
+
+                    <TextBlock Grid.Row="1"
+                               Grid.ColumnSpan="2"
+                               Text="Latest version: Not checked"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               FontSize="12"
+                               Margin="0,14,0,0"/>
+
+                </Grid>
+            </Border>
+
+            <!-- VERSION SELECTION -->
+            <StackPanel Spacing="10">
+
+                <TextBlock Text="VERSION SELECTION"
+                           Foreground="{DynamicResource SecondaryTextBrush}"
+                           FontSize="11"
+                           FontWeight="Bold"/>
+
+                <Border Background="{DynamicResource CardBrush}"
+                        CornerRadius="10"
+                        Padding="18">
+
+                    <StackPanel Spacing="12">
+
+                        <TextBlock Text="Select a version"
+                                   Foreground="{DynamicResource TextBrush}"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"/>
+
+                        <ComboBox HorizontalAlignment="Stretch"
+                                  SelectedIndex="0">
+
+                            <ComboBoxItem Content="Latest (Recommended)"/>
+
+                        </ComboBox>
+
+                        <TextBlock Text="Older releases will appear here."
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="11"/>
+
+                    </StackPanel>
+
+                </Border>
+            </StackPanel>
+
+            <!-- UPDATE ACTION -->
+            <StackPanel Spacing="10">
+
+                <Button Content="CHECK FOR UPDATES"
+                        HorizontalAlignment="Stretch"
+                        Padding="14"/>
+
+                <Button Content="UPDATE LAUNCHER"
+                        HorizontalAlignment="Stretch"
+                        Background="{DynamicResource AccentBrush}"
+                        Foreground="White"
+                        FontWeight="Bold"
+                        Padding="14"/>
+
+            </StackPanel>
+
+        </StackPanel>
+
+    </Grid>
+
+</UserControl>

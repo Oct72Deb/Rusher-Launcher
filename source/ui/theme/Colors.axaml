@@ -2,17 +2,14 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-	<!-- Backgrounds -->
 	<SolidColorBrush x:Key="BackgroundBrush" Color="#0D0E11"/>
 	<SolidColorBrush x:Key="CardBrush" Color="#16171C"/>
 	<SolidColorBrush x:Key="InputBrush" Color="#1E2026"/>
 	<SolidColorBrush x:Key="BorderBrush" Color="#2E3038"/>
 
-	<!-- Rusher Blue -->
 	<SolidColorBrush x:Key="AccentBrush" Color="#397FCB"/>
 	<SolidColorBrush x:Key="AccentLightBrush" Color="#75AAE8"/>
 
-	<!-- Text -->
 	<SolidColorBrush x:Key="TextBrush" Color="#EEEFF3"/>
 	<SolidColorBrush x:Key="SecondaryTextBrush" Color="#9297A3"/>
 

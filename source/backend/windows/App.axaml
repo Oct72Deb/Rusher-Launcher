@@ -8,13 +8,36 @@
 		<ResourceDictionary>
 			<ResourceDictionary.MergedDictionaries>
 				<ResourceInclude
-                    Source="avares://Rusher-Launcher/source/ui/Themes/Colors.axaml"/>
+                    Source="avares://Rusher-Launcher/source/ui/theme/Colors.axaml"/>
 			</ResourceDictionary.MergedDictionaries>
 		</ResourceDictionary>
 	</Application.Resources>
 
 	<Application.Styles>
+
+		<Style Selector="Button">
+			<Setter Property="Background" Value="{DynamicResource CardBrush}"/>
+			<Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+			<Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+			<Setter Property="BorderThickness" Value="1"/>
+			<Setter Property="CornerRadius" Value="6"/>
+			<Setter Property="Padding" Value="12,8"/>
+			<Setter Property="FontSize" Value="13"/>
+		</Style>
+
+		<Style Selector="Button:pointerover">
+			<Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+			<Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+			<Setter Property="Foreground" Value="White"/>
+		</Style>
+
+		<Style Selector="Button:pressed">
+			<Setter Property="Background" Value="{DynamicResource AccentLightBrush}"/>
+			<Setter Property="BorderBrush" Value="{DynamicResource AccentLightBrush}"/>
+		</Style>
+
 		<FluentTheme />
+
 	</Application.Styles>
 
 </Application>

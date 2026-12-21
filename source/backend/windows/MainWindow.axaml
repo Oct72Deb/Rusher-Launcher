@@ -1,88 +1,110 @@
 <Window
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:pages="using:RusherLauncher.UI.Pages"
     x:Class="RusherLauncher.Backend.Windows.MainWindow"
     Title="Rusher Launcher"
-    Width="1000"
-    Height="680"
-    MinWidth="850"
-    MinHeight="550"
+    Width="1280"
+    Height="720"
+    MinWidth="1024"
+    MinHeight="576"
     WindowStartupLocation="CenterScreen"
-    Background="#0D0E11">
+    Background="{DynamicResource BackgroundBrush}">
 
-	<Grid ColumnDefinitions="600,28,344,28">
+	<Grid ColumnDefinitions="216,*,320">
 
-		<!-- LEFT AREA -->
-		<Grid Grid.Column="0"
-              ColumnDefinitions="216,*">
+		<!-- NAVIGATION RAIL -->
+		<Border Grid.Column="0"
+                Background="{DynamicResource CardBrush}"
+                Padding="20">
 
-			<!-- NAVIGATION RAIL -->
-			<Border Grid.Column="0"
-                    Background="#16171C"
-                    Padding="20">
+			<Grid RowDefinitions="Auto,*,Auto">
 
-				<Grid RowDefinitions="Auto,*,Auto">
+				<!-- LOGO -->
+				<StackPanel Spacing="6">
+					<TextBlock Text="RUSHER"
+                               FontSize="24"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource AccentBrush}"/>
 
-					<StackPanel Spacing="6">
-						<TextBlock Text="RUSHER"
-                                   FontSize="24"
-                                   FontWeight="Bold"
-                                   Foreground="#F08034"/>
+					<TextBlock Text="LAUNCHER"
+                               FontSize="11"
+                               Foreground="{DynamicResource SecondaryTextBrush}"/>
+				</StackPanel>
 
-						<TextBlock Text="LAUNCHER"
+				<!-- NAVIGATION -->
+				<StackPanel Grid.Row="1"
+                            Margin="0,40,0,0"
+                            Spacing="8">
+
+					<Button Content="Home"
+                            HorizontalAlignment="Stretch"
+                            Click="HomeButton_Click"/>
+
+					<Button Content="Updates"
+                            HorizontalAlignment="Stretch"
+                            Click="UpdatesButton_Click"/>
+
+					<Button Content="Settings"
+                            HorizontalAlignment="Stretch"/>
+
+					<Button Content="Playlist"
+                            HorizontalAlignment="Stretch"/>
+
+					<Button Content="Setup"
+                            HorizontalAlignment="Stretch"/>
+
+					<Button Content="Photos"
+                            HorizontalAlignment="Stretch"/>
+
+					<Button Content="Controls"
+                            HorizontalAlignment="Stretch"/>
+
+				</StackPanel>
+
+				<!-- FOOTER -->
+				<StackPanel Grid.Row="2" Spacing="10">
+
+					<Button Content="Discord"
+                            HorizontalAlignment="Stretch"
+                            Click="DiscordButton_Click"/>
+
+					<Button Content="GitHub"
+                            HorizontalAlignment="Stretch"
+                            Click="GitHubButton_Click"/>
+
+					<Border Height="1"
+                            Background="{DynamicResource BorderBrush}"
+                            Margin="0,5"/>
+
+					<StackPanel Spacing="5">
+
+						<TextBlock Text="PLAYSTATION 4"
+                                   Foreground="{DynamicResource AccentBrush}"
                                    FontSize="11"
-                                   Foreground="#9297A3"/>
-					</StackPanel>
+                                   FontWeight="Bold"/>
 
-					<StackPanel Grid.Row="1"
-                                Margin="0,40,0,0"
-                                Spacing="8">
-
-						<Button Content="Home"/>
-						<Button Content="Settings"/>
-						<Button Content="Playlist"/>
-						<Button Content="Setup"/>
-						<Button Content="Photos"/>
-						<Button Content="Controls"/>
-					</StackPanel>
-
-					<StackPanel Grid.Row="2" Spacing="10">
-
-						<Button Content="Discord"
-								HorizontalAlignment="Stretch"
-								Click="DiscordButton_Click"/>
-
-						<Button Content="GitHub"
-								HorizontalAlignment="Stretch"
-								Click="GitHubButton_Click"/>
-
-						<Border Height="1"
-								Background="#2E3038"
-								Margin="0,5"/>
-
-						<StackPanel Spacing="5">
-							<TextBlock Text="PLAYSTATION 4"
-									   Foreground="#397FCB"
-									   FontSize="11"
-									   FontWeight="Bold"/>
-
-							<TextBlock Text="Rusher Launcher"
-									   Foreground="#9297A3"
-									   FontSize="11"/>
-						</StackPanel>
+						<TextBlock Text="Rusher Launcher"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="11"/>
 
 					</StackPanel>
 
-				</Grid>
-			</Border>
+				</StackPanel>
 
-			<!-- MAIN CONTENT -->
-			<Grid Grid.Column="1"
+			</Grid>
+		</Border>
+
+		<!-- PAGE CONTENT -->
+		<Grid Grid.Column="1" Margin="24">
+
+			<!-- HOME PAGE -->
+			<Grid x:Name="HomeView"
                   Margin="24"
                   RowDefinitions="Auto,*,Auto">
 
 				<TextBlock Text="HOME"
-                           Foreground="#9297A3"
+                           Foreground="{DynamicResource SecondaryTextBrush}"
                            FontSize="12"
                            FontWeight="Bold"/>
 
@@ -91,37 +113,41 @@
                             Spacing="12">
 
 					<TextBlock Text="Welcome to Rusher"
-                               Foreground="#EEEFF3"
+                               Foreground="{DynamicResource TextBrush}"
                                FontSize="30"
                                FontWeight="Bold"/>
 
 					<TextBlock Text="PlayStation 4 Platform"
-                               Foreground="#9297A3"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
                                FontSize="14"/>
 
 				</StackPanel>
 
 				<TextBlock Grid.Row="2"
                            Text="RUSHER PROJECT"
-                           Foreground="#555963"
+                           Foreground="{DynamicResource SecondaryTextBrush}"
                            FontSize="10"/>
 
 			</Grid>
-		</Grid>
 
-		<!-- SPACING -->
-		<Border Grid.Column="1"/>
+			<!-- UPDATES PAGE -->
+			<pages:UpdatesPage
+                x:Name="UpdatesView"
+                IsVisible="False"/>
+
+		</Grid>
 
 		<!-- RIGHT PANEL -->
 		<Border Grid.Column="2"
-                Background="#16171C"
+                Margin="0,20,20,20"
+                Background="{DynamicResource CardBrush}"
                 CornerRadius="12"
                 Padding="20">
 
 			<Grid RowDefinitions="Auto,*,Auto">
 
 				<TextBlock Text="CONTROL PANEL"
-                           Foreground="#EEEFF3"
+                           Foreground="{DynamicResource TextBrush}"
                            FontWeight="Bold"
                            FontSize="14"/>
 
@@ -129,29 +155,37 @@
                             Margin="0,24,0,0"
                             Spacing="16">
 
-					<Border Background="#1E2026"
+					<Border Background="{DynamicResource InputBrush}"
                             CornerRadius="8"
                             Padding="14">
+
 						<StackPanel Spacing="6">
+
 							<TextBlock Text="GAME STATUS"
-                                       Foreground="#9297A3"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
                                        FontSize="10"/>
+
 							<TextBlock Text="Not installed"
-                                       Foreground="#EEEFF3"
+                                       Foreground="{DynamicResource TextBrush}"
                                        FontSize="14"/>
+
 						</StackPanel>
 					</Border>
 
-					<Border Background="#1E2026"
+					<Border Background="{DynamicResource InputBrush}"
                             CornerRadius="8"
                             Padding="14">
+
 						<StackPanel Spacing="6">
+
 							<TextBlock Text="UPDATE STATUS"
-                                       Foreground="#9297A3"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
                                        FontSize="10"/>
+
 							<TextBlock Text="No updates"
-                                       Foreground="#EEEFF3"
+                                       Foreground="{DynamicResource TextBrush}"
                                        FontSize="14"/>
+
 						</StackPanel>
 					</Border>
 
@@ -159,8 +193,8 @@
 
 				<Button Grid.Row="2"
                         Content="LAUNCH"
-                        Background="#F08034"
-                        Foreground="#111111"
+                        Background="{DynamicResource AccentBrush}"
+                        Foreground="White"
                         FontWeight="Bold"
                         Padding="12"/>
 
