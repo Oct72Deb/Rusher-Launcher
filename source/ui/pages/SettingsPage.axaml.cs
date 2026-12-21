@@ -79,7 +79,7 @@ public partial class SettingsPage : UserControl
         {
             await LauncherDialogs.ShowErrorAsync(
                 "Unable to save settings",
-                "Rusher Launcher could not save the configuration.\\n\\n" + ex.Message);
+                "Rusher Launcher could not save the configuration.\n\n" + ex.Message);
             return;
         }
 
@@ -99,7 +99,7 @@ public partial class SettingsPage : UserControl
                 "Configuration saved, but Rusher Engine was not found in the launcher directory.";
             await LauncherDialogs.ShowWarningAsync(
                 "Rusher Engine not found",
-                "The configuration was saved, but the executable could not be found.\\n\\n" +
+                "The configuration was saved, but the executable could not be found.\n\n" +
                 "Place Rusher Engine in the Rusher Launcher directory or check its filename.");
         }
     }
