@@ -17,10 +17,8 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            // Initialize launcher directories
             LauncherPaths.Initialize();
 
-            // Create main window
             desktop.MainWindow = new MainWindow();
         }
 

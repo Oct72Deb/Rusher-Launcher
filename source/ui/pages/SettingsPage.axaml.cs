@@ -51,7 +51,7 @@ public partial class SettingsPage : UserControl
     }
 
     // SAVE SHADPS4 CONFIGURATION
-    private void SaveShadExecutable_Click(
+    private async void SaveShadExecutable_Click(
         object? sender,
         Avalonia.Interactivity.RoutedEventArgs e)
     {
@@ -65,18 +65,43 @@ public partial class SettingsPage : UserControl
         {
             ShadStatusTextBlock.Text =
                 "Please enter a valid executable filename (.exe).";
+            await LauncherDialogs.ShowErrorAsync(
+                "Invalid executable",
+                "Enter the Rusher Engine executable filename, for example: Rusher-Engine.exe");
             return;
         }
 
-        SaveSettings();
+        try
+        {
+            SaveSettings();
+        }
+        catch (Exception ex)
+        {
+            await LauncherDialogs.ShowErrorAsync(
+                "Unable to save settings",
+                "Rusher Launcher could not save the configuration.\n\n" + ex.Message);
+            return;
+        }
 
         string executablePath =
             Path.Combine(LauncherPaths.Root, executable);
 
-        ShadStatusTextBlock.Text =
-            File.Exists(executablePath)
-                ? "shadPS4 executable found successfully."
-                : "Configuration saved, but the executable was not found in the launcher directory.";
+        if (File.Exists(executablePath))
+        {
+            ShadStatusTextBlock.Text = "Rusher Engine executable found successfully.";
+            await LauncherDialogs.ShowInformationAsync(
+                "Rusher Engine",
+                "The Rusher Engine executable was found and its configuration was saved.");
+        }
+        else
+        {
+            ShadStatusTextBlock.Text =
+                "Configuration saved, but Rusher Engine was not found in the launcher directory.";
+            await LauncherDialogs.ShowWarningAsync(
+                "Rusher Engine not found",
+                "The configuration was saved, but the executable could not be found.\n\n" +
+                "Place Rusher Engine in the Rusher Launcher directory or check its filename.");
+        }
     }
 
     // SAVE SETTINGS
@@ -134,8 +159,8 @@ public partial class SettingsPage : UserControl
 
                 ShadStatusTextBlock.Text =
                     File.Exists(executablePath)
-                        ? "shadPS4 executable found successfully."
-                        : "Configured executable not found.";
+                        ? "Rusher Engine executable found successfully."
+                        : "Configured Rusher Engine executable not found.";
             }
         }
         catch (Exception ex)
