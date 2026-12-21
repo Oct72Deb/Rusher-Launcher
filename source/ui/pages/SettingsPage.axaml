@@ -1,0 +1,125 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="RusherLauncher.UI.Pages.SettingsPage">
+
+	<Grid RowDefinitions="Auto,*" Margin="24">
+
+		<!-- HEADER -->
+		<StackPanel Spacing="6">
+			<TextBlock Text="SETTINGS"
+                       Foreground="{DynamicResource SecondaryTextBrush}"
+                       FontSize="12"
+                       FontWeight="Bold"/>
+
+			<TextBlock Text="Settings"
+                       Foreground="{DynamicResource TextBrush}"
+                       FontSize="30"
+                       FontWeight="Bold"/>
+
+			<TextBlock Text="Configure your Rusher Launcher environment."
+                       Foreground="{DynamicResource SecondaryTextBrush}"
+                       FontSize="14"/>
+		</StackPanel>
+
+		<!-- SETTINGS CONTENT -->
+		<ScrollViewer Grid.Row="1" Margin="0,35,0,0">
+
+			<StackPanel Spacing="18">
+
+				<!-- GAME STORAGE -->
+				<Border Background="{DynamicResource CardBrush}"
+                        CornerRadius="10"
+                        Padding="20">
+
+					<StackPanel Spacing="14">
+
+						<StackPanel Spacing="5">
+							<TextBlock Text="GAME STORAGE"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       FontSize="11"
+                                       FontWeight="Bold"/>
+
+							<TextBlock Text="ONRUSH"
+                                       Foreground="{DynamicResource TextBrush}"
+                                       FontSize="20"
+                                       FontWeight="Bold"/>
+						</StackPanel>
+
+						<TextBlock Text="Game dump directory"
+                                   Foreground="{DynamicResource TextBrush}"
+                                   FontSize="13"/>
+
+						<Grid ColumnDefinitions="*,Auto"
+                              ColumnSpacing="10">
+
+							<TextBox x:Name="GamePathTextBox"
+                                     Watermark="No game directory selected"
+                                     IsReadOnly="True"
+                                     VerticalContentAlignment="Center"/>
+
+							<Button Grid.Column="1"
+                                    Content="Browse"
+                                    Padding="18,8"
+                                    Click="BrowseGameFolder_Click"/>
+						</Grid>
+
+						<TextBlock x:Name="PathStatusTextBlock"
+                                   Text="Select the folder where your ONRUSH dump is stored."
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="11"
+                                   TextWrapping="Wrap"/>
+
+					</StackPanel>
+				</Border>
+
+				<!-- SHADPS4 CONFIGURATION -->
+				<Border Background="{DynamicResource CardBrush}"
+                        CornerRadius="10"
+                        Padding="20">
+
+					<StackPanel Spacing="14">
+
+						<StackPanel Spacing="5">
+							<TextBlock Text="EMULATOR CONFIGURATION"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       FontSize="11"
+                                       FontWeight="Bold"/>
+
+							<TextBlock Text="shadPS4"
+                                       Foreground="{DynamicResource TextBrush}"
+                                       FontSize="20"
+                                       FontWeight="Bold"/>
+						</StackPanel>
+
+						<TextBlock Text="Executable filename"
+                                   Foreground="{DynamicResource TextBrush}"
+                                   FontSize="13"/>
+
+						<TextBox x:Name="ShadExecutableTextBox"
+                                 Watermark="ShadPS4-Custom.exe"
+                                 VerticalContentAlignment="Center"/>
+
+						<TextBlock Text="The executable must be located in the Rusher Launcher directory."
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="11"
+                                   TextWrapping="Wrap"/>
+
+						<Button Content="SAVE CONFIGURATION"
+                                HorizontalAlignment="Stretch"
+                                Padding="10"
+                                Click="SaveShadExecutable_Click"/>
+
+						<TextBlock x:Name="ShadStatusTextBlock"
+                                   Text="No emulator configured."
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontSize="11"
+                                   TextWrapping="Wrap"/>
+
+					</StackPanel>
+				</Border>
+
+			</StackPanel>
+		</ScrollViewer>
+	</Grid>
+</UserControl>

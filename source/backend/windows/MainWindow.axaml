@@ -46,7 +46,8 @@
                             Click="UpdatesButton_Click"/>
 
 					<Button Content="Settings"
-                            HorizontalAlignment="Stretch"/>
+                            HorizontalAlignment="Stretch"
+                            Click="SettingsButton_Click"/>
 
 					<Button Content="Playlist"
                             HorizontalAlignment="Stretch"/>
@@ -130,10 +131,13 @@
 
 			</Grid>
 
-			<!-- UPDATES PAGE -->
 			<pages:UpdatesPage
-                x:Name="UpdatesView"
-                IsVisible="False"/>
+				x:Name="UpdatesView"
+				IsVisible="False"/>
+
+			<pages:SettingsPage
+				x:Name="SettingsView"
+				IsVisible="False"/>
 
 		</Grid>
 

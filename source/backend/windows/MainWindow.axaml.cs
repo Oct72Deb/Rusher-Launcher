@@ -43,6 +43,7 @@ public partial class MainWindow : Window
     {
         HomeView.IsVisible = true;
         UpdatesView.IsVisible = false;
+        SettingsView.IsVisible = false;
     }
 
     // UPDATES PAGE
@@ -52,5 +53,16 @@ public partial class MainWindow : Window
     {
         HomeView.IsVisible = false;
         UpdatesView.IsVisible = true;
+        SettingsView.IsVisible = false;
+    }
+
+    // SETTINGS PAGE
+    private void SettingsButton_Click(
+        object? sender,
+        Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        HomeView.IsVisible = false;
+        UpdatesView.IsVisible = false;
+        SettingsView.IsVisible = true;
     }
 }
