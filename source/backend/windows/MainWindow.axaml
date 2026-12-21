@@ -1,0 +1,55 @@
+<Window
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="RusherLauncher.Backend.Windows.MainWindow"
+    Title="Rusher Launcher"
+    Width="1100"
+    Height="700"
+    MinWidth="800"
+    MinHeight="500"
+    WindowStartupLocation="CenterScreen">
+
+    <Grid RowDefinitions="Auto,*">
+        
+        <Border
+            Grid.Row="0"
+            Background="#181818"
+            Padding="20">
+
+            <TextBlock
+                Text="RUSHER LAUNCHER"
+                FontSize="22"
+                FontWeight="Bold"
+                Foreground="White"/>
+                
+        </Border>
+
+        <Grid
+            Grid.Row="1"
+            Background="#202020">
+
+            <StackPanel
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Spacing="12">
+
+                <TextBlock
+                    Text="Welcome to Rusher Launcher"
+                    FontSize="28"
+                    FontWeight="Bold"
+                    Foreground="White"
+                    HorizontalAlignment="Center"/>
+
+                <TextBlock
+                    Text="PlayStation 4 Platform"
+                    FontSize="16"
+                    Foreground="#AAAAAA"
+                    HorizontalAlignment="Center"/>
+
+            </StackPanel>
+
+        </Grid>
+
+    </Grid>
+
+</Window>
